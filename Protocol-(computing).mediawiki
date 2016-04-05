@@ -263,6 +263,7 @@ Other instances of high level [[interaction protocol]]s are:
 {{Authority control}}
 
 {{DEFAULTSORT:Communication Protocol}}
-[[Category:Communications protocols| ]]
+[[Category:Communications protocols]]
 [[Category:Data transmission]]
-[[Category:Network protocols|*]]
+[[Category:Network protocols]]
+[[Category_Wikipedia Pages]]
