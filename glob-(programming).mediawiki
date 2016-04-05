@@ -1,0 +1,166 @@
+{{lowercase}}
+In [[computer programming]], in particular in a [[Unix]]-like environment, '''glob''' patterns specify sets of filenames with [[wildcard characters]]. For example, the Unix command <code>mv *.txt textfiles/</code> moves (<code>mv</code>) all files with names ending in <code>.txt</code> from the current directory to the directory <code>textfiles</code>. Here, <code>*</code> is a wildcard standing for "any [[String (computer science)|string]] of characters" and <code>*.txt</code> is a glob pattern. The other common wildcard is the question mark (<code>?</code>), which stands for one character.
+
+==Origin==
+The command interpreters of the early versions of [[Unix]] (1st through 6th Editions, 1969–75) relied on a separate program to expand [[wildcard character]]s in unquoted arguments to a command: ''/etc/glob''.<ref>{{cite web|url=http://cm.bell-labs.com/cm/cs/who/dmr/man71.pdf |title=First Edition Unix manual 'Miscellaneous' section (PDF) |format=PDF |date= |accessdate=2011-05-11}}</ref> That program performed the expansion and supplied the expanded list of file paths to the command for execution.  Its name is an abbreviation for "global command".<ref>{{Citation|url=http://unix-jun72.googlecode.com/svn/trunk/src/cmd/glob.c|title=1st Edition UNIX|at=src/cmd/glob.c|publisher =code.google.com}}</ref>  Later, this functionality was provided as a library function, '''glob()''', used by programs such as the [[Bourne shell|shell]].
+
+==Syntax==
+
+The most common wildcards are {{code|*}}, {{code|?}}, and {{code|[...]}}.
+
+{| class="wikitable"
+|-
+! Wildcard
+! Description
+! Example
+! Matches
+! Does not match
+
+|-
+| rowspan=2 | {{code|*}}
+| rowspan=2 | matches any number of any characters including none
+| {{code|Law*}}
+| {{code|Law}}, {{code|Laws}}, or {{code|Lawyer}}
+|
+|-
+| {{code|*Law*}}
+| {{code|Law}}, {{code|GrokLaw}}, or {{code|Lawyer}}.
+|
+|-
+| {{code|?}}
+| matches any single character
+| {{code|?at}}
+| {{code|Cat}}, {{code|cat}}, {{code|Bat}} or {{code|bat}}
+| {{code|at}}
+
+|-
+| {{code|[abc]}}
+| matches one character given in the bracket
+| {{code|[CB]at}}
+| {{code|Cat}} or {{code|Bat}}
+| {{code|cat}} or {{code|bat}}
+
+|-
+| {{code|[a-z]}}
+| matches one character from the range given in the bracket
+| {{code|Letter[0-9]}}
+| {{code|Letter0}}, {{code|Letter1}} etc.
+| {{code|Letters}} or {{code|Letter}}
+
+|}
+
+In all cases the path separator character ({{code|/}} on unix or {{code|\}} on windows) will never be matched.
+
+===Unix===
+
+On Linux and POSIX systems {{code|*}}, {{code|?}} is defined as above while {{code|[...]}} has two additional meanings:<ref>{{cite web|title=The Open Group Base Specifications Issue 7 IEEE Std 1003.1, 2013 Edition,  2.13. Pattern Matching Notation|url=http://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_13}}</ref><ref>{{cite web|title=Linux Programmer's Manual, GLOB(7)|url=http://man7.org/linux/man-pages/man7/glob.7.html}}</ref>
+
+{| class="wikitable"
+|-
+! Wildcard
+! Description
+! Example
+! Matches
+! Does not match
+
+|-
+| {{code|[!abc]}}
+| matches one character that is not given in the bracket
+| {{code|[!C]at}}
+| {{code|Bat}}, {{code|bat}}, or {{code|cat}}
+| {{code|Cat}}
+
+|-
+| {{code|[!a-z]}}
+| matches one character that is not from the range given in the bracket
+| {{code|Letter[!3-5]}}
+| {{code|Letter1}}, {{code|Letter2}} etc.
+| {{code|Letter3}}, {{code|Letter4}} or {{code|Letter5}}
+
+|}
+
+Some shells (such as the [[C shell]] and [[Bash_(Unix_shell)|Bash]]) support additional syntax known as [[alternation (string expansion)|alternation]] or [[brace expansion]].
+
+The Bash shell also supports '''Extended Globbing''' which allows other pattern matching operators to be used to match multiple occurrences of a pattern enclosed in parentheses. It can be enabled by setting the {{code|extglob}} shell option.<ref>{{cite web|website=Bash Reference Manual|title=Pattern Matching|url=https://www.gnu.org/software/bash/manual/html_node/Pattern-Matching.html}}</ref>
+
+===Windows PowerShell===
+
+[[Windows PowerShell]] has all the common syntax defined as stated above without any additions.<ref>{{cite web|title=Supporting Wildcard Characters in Cmdlet Parameters|url=https://msdn.microsoft.com/en-us/library/aa717088%28v=vs.85%29.aspx}}</ref>
+
+===DOS COMMAND.COM and Windows cmd.exe===
+
+[[COMMAND.COM]] and [[cmd.exe]] have most of the common syntax with some limitations: There is no {{code|[...]}} and the {{code|*}} may only appear at the end of the pattern, not at the beginning.
+
+===SQL===
+
+The [[SQL]] LIKE operator has an equivalent of {{code|?}} and {{code|*}}. There is no equivalent of {{code|[...]}}.
+
+{| class="wikitable"
+|-
+! Common wildcard
+! SQL wildcard
+
+|-
+| {{code|?}}
+| {{code|_}}
+
+|-
+| {{code|*}}
+| {{code|%}}
+
+|}
+
+Standard SQL uses a glob-like syntax for simple string matching in its <code>LIKE</code> operator. The percent sign (%) matches zero or more characters, and the underscore matches exactly one character. The term "glob" is not generally used in the SQL community, however. Many implementations of SQL have extended the <code>LIKE</code> operator to allow a richer pattern-matching language incorporating elements of regular expressions.
+
+Some proprietary extensions such as [[Transact-SQL]] provide the {{code|[...]}} functionality, e.g., <code>[''characters'']</code> and <code>[^''characters'']</code>.<ref>{{cite web|title=LIKE (Transact-SQL)|url=https://technet.microsoft.com/en-us/library/ms179859.aspx}}</ref>
+
+==Compared to regular expressions==
+
+Globs do not include syntax for the [[Kleene star]] which allows multiple repetitions of the preceding part of the expression; thus they are not considered [[regular expression]]s, which can describe the full set of [[regular language]]s over any given finite alphabet.{{Citation needed|date=July 2010}}
+
+{| class="wikitable"
+|-
+! Common wildcard
+! Equivalent regular expression<ref name="strictly">Strictly, {{code|.}} does not match a newline. To match newlines, the equivalents are {{code|[\s\S]}} and {{code|[\s\S]*}} or similar complementary pairs, respectively.</ref>
+
+|-
+| {{code|?}}
+| {{code|.}}
+
+|-
+| {{code|*}}
+| {{code|.*}}
+
+|}
+Globs attempt to match the entire string (for example, {{code|S*.DOC}} matches S.DOC and SA.DOC, but not POST.DOC or SURREY.DOCKS), whereas regular expressions match a substring unless the expression is enclosed with {{code|^}} and {{code|$}} (so the equivalent of {{code|S*.DOC}} is {{code|^S.*\.DOC$}}<ref name="strictly" />).
+
+==Implementations==
+[[Unix]] [[Shell (computing)|shells]] such as [[Bash (Unix shell)|Bash]], [[tcsh]], and  [[zsh]] provide globbing on [[filename]]s at the [[command line interface|command line]] and in [[shell script]]s.<ref>The [http://www.faqs.org/docs/abs/HTML/globbingref.html "Advanced Bash-Scripting Guide, Chapter 19.2: Globbing"] (Mendel Cooper, 2003) has a concise set of examples of filename globbing patterns.</ref>
+ 
+The [[Windows]] command interpreter [[cmd.exe]] relies on a runtime function in applications to perform globbing.<ref>{{cite web |url=http://msdn.microsoft.com/en-us/library/e1w828yy.aspx |title=Wildcard Expansion |publisher=Microsoft Developer Network |year=2013}}</ref><ref>{{cite web |url=http://msdn.microsoft.com/en-us/library/8bch7bkk.aspx |title=Expanding Wildcard Arguments |publisher=Microsoft Developer Network |year=2013}}</ref>  [[Windows PowerShell]] [[Cmdlet#Cmdlets|Cmdlets]] support globbing.<ref>{{cite web |url=http://msdn.microsoft.com/en-us/library/aa717088(v=vs.85).aspx |title=Supporting Wildcard Characters in Cmdlet Parameters |publisher=Microsoft Developer Network |year=2013}}</ref>
+
+The term "glob" is also used to refer more generally to limited pattern-matching facilities of this kind, in other contexts:
+
+* [[D (programming language)|D]] has a <code>globMatch</code> function in the <code>std.path</code> module.<ref>{{cite web|url=http://dlang.org/phobos/std_path.html#.globMatch |title=std.path - D Programming Language - Digital Mars |publisher=dlang.org |date= |accessdate=2014-09-08}}</ref>
+* [[Go (programming language)|Go]] has a <code>Glob</code> function in the <code>filepath</code> package.<ref>{{cite web|url=http://golang.org/pkg/path/filepath/#Glob |title=Package filepath - The Go Programming Language |publisher=Golang.org |date= |accessdate=2011-05-11}}</ref>
+* [[Java (programming language)|Java]] has a <code>Files</code> class containing methods that operate on glob patterns.<ref>{{cite web|url=http://docs.oracle.com/javase/tutorial/essential/io/fileOps.html#glob| title=File Operations|publisher=Oracle|date=|accessdate=2013-12-16}}</ref>
+* [[Haskell (programming language)|Haskell]] has a <code>Glob</code> package with the main module <code>System.FilePath.Glob</code>. The pattern syntax is based on a subset of [[Zsh]]’s. It tries to optimize the given pattern and should be noticeably faster than a naïve character-by-character matcher.<ref>{{cite web|url=http://hackage.haskell.org/package/Glob-0.7.4/docs/System-FilePath-Glob.html|title= Glob-0.7.4: Globbing library|accessdate=2014-05-07}}</ref>
+* [[Perl]] has both a <code>glob</code> function (as discussed in [[Larry Wall]]'s book ''[[Programming Perl]]'') and a ''Glob'' extension which mimics the BSD glob routine.<ref>{{cite web|author=Contact details |url=http://perldoc.perl.org/File/Glob.html |title=File::Glob - Perl extension for BSD glob routine |publisher=perldoc.perl.org |date= |accessdate=2011-05-11}}</ref> Perl's angle brackets can be used to glob as well: <code>&lt;*.log&gt;</code>.
+* [[PHP]] has a <code>glob</code> function.<ref>{{cite web|url=http://www.php.net/glob |title=glob - Manual |publisher=PHP |date=2011-05-06 |accessdate=2011-05-11}}</ref>
+* [[Python (programming language)|Python]] has a <code>glob</code> module in the standard library which performs wildcard pattern matching on filenames,<ref>{{cite web|url=https://docs.python.org/library/glob.html |title=10.7. glob — Unix style pathname pattern expansion — Python v2.7.1 documentation |publisher=Docs.python.org |date= |accessdate=2011-05-11}}</ref> and an <code>fnmatch</code> module with functions for matching strings or filtering lists based on these same wildcard patterns <ref>{{cite web|url=https://docs.python.org/library/fnmatch.html |title=10.8 fnmatch Unix filename pattern matching -- Python v2.7.7 documentation |publisher=Docs.python.org |date= |accessdate=2014-06-28}}</ref> [[Guido van Rossum]], author of the Python programming language, wrote and contributed a <code>glob</code> routine to [[Berkeley Software Distribution|BSD]] [[Unix]] in 1986.<ref>{{cite web|url=http://www.isc.org/sources/devel/func/glob.txt |title='Globbing' library routine |date= |accessdate=2011-05-11 |archiveurl= http://web.archive.org/web/20071219090708/http://www.isc.org/sources/devel/func/glob.txt |archivedate= 2007-12-19}}</ref>  There were previous implementations of <code>glob</code>, e.g., in the [[ex (text editor)|ex]] and [[File Transfer Protocol|ftp]] programs in previous releases of BSD.
+* [[Ruby (programming language)|Ruby]] has a <code>glob</code> method for the <code>Dir</code> class which performs wildcard pattern matching on filenames.<ref>{{cite web|url=http://www.ruby-doc.org/core/classes/Dir.html#M000629 |title=Class: Dir |publisher=Ruby-doc.org |date= |accessdate=2011-05-11}}</ref> Several libraries such as Rant and Rake provide a <code>FileList</code> class which has a glob method or use the method <code>FileList.[]</code> identically.
+* [[SQLite]] has a <code>GLOB</code> function.
+* [[Tcl]] contains both true regular expression matching facilities and a more limited kind of pattern matching often described as globbing.<ref>{{cite web|url=http://www.tcl.tk/man/tcl8.5/TclCmd/glob.htm|title=TCL glob manual page|accessdate=16 November 2011}}</ref>
+
+==See also==
+* [[Regular expression]]
+* [[Wildcard character]]
+* [[Wildmat]]
+
+==References==
+{{Reflist}}
+
+[[Category:Pattern matching]]
+[[Category:C POSIX library]]
+[[Category:Unix programming tools]]
+[[Category:Wikipedia Pages]]
