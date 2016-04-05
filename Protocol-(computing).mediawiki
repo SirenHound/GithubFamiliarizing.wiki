@@ -266,4 +266,4 @@ Other instances of high level [[interaction protocol]]s are:
 [[Category:Communications protocols]]
 [[Category:Data transmission]]
 [[Category:Network protocols]]
-[[Category_Wikipedia Pages]]
+[[Category:Wikipedia Pages]]
