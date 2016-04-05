@@ -117,3 +117,4 @@ Curl offers many other features such as proxy support, user authentication, FTP 
 [[Category:Software using the MIT license]]
 [[Category:Web scraping]]
 
+[[Category:Wikipedia-Pages]]
